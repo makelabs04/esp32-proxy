@@ -52,6 +52,11 @@ app.post("/stt", async (req, res) => {
 // Health check — Render pings this to confirm service is alive
 app.get("/ping", (req, res) => res.send("OK"));
 
+// Root route — browser shows this when you open the Render URL
+app.get("/", (req, res) => {
+  res.send("ESP32 Proxy Running ✅");
+});
+
 const PORT = process.env.PORT || 3000;
 app.listen(PORT, "0.0.0.0", () => {
   console.log(`🚀 Proxy running on port ${PORT}`);
